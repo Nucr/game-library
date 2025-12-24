@@ -1,0 +1,18 @@
+.navbar {
+    background-color: var(--bg-panel);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 2px solid var(--primary);
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { color: #e0e0e0; font-weight: 600; font-size: 0.9rem; }
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
