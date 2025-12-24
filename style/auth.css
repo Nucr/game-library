@@ -33,3 +33,73 @@
     cursor: pointer;
 }
 .btn-login:hover { background-color: #c33c50; }
+
+/* style/auth.css - RESPONSIVE SÜRÜM */
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0f0f1a;
+}
+
+.login-wrapper {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.login-card {
+    background: #1a1a2e;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 400px; /* Masaüstünde çok geniş olmasın */
+    border: 1px solid #333;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #a0a0a0;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    background: #0f0f1a;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: #e94560;
+}
+
+/* Buton */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+/* MOBİL AYARI */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 20px; /* Mobilde iç boşluğu azalt */
+    }
+}

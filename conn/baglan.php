@@ -1,8 +1,8 @@
 <?php
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "game_library_db";
+$host = "sql204.infinityfree.com";
+$user = "if0_40754662";
+$pass = "Korana800kOrcun";
+$db   = "if0_40754662_gamelibrary";
 
 date_default_timezone_set('Europe/Istanbul');
 

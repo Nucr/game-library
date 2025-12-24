@@ -9,6 +9,30 @@
     --text-muted: #a0a0a0;
 }
 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f0f1a; /* Çok koyu lacivert */
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    h2 {
+        font-size: 1.2rem;
+    }
+}
 body {
     margin: 0;
     font-family: 'Poppins', sans-serif;

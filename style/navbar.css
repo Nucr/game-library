@@ -1,18 +1,166 @@
+/* NAVBAR GENEL KUTUSU */
 .navbar {
-    background-color: var(--bg-panel);
+    background-color: #1a1a2e;
+    padding: 15px 20px;
+    border-bottom: 2px solid #e94560;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 2rem;
-    border-bottom: 2px solid var(--primary);
+    position: relative;
+    flex-wrap: wrap;
 }
 
 .nav-brand {
     font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--primary);
+    font-weight: bold;
+    color: #e94560;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none; 
+    color: #e94560;  
 }
 
-.nav-links { display: flex; gap: 2rem; }
-.nav-links a { color: #e0e0e0; font-weight: 600; font-size: 0.9rem; }
-.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #a0a0a0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    padding: 8px 12px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* İkon ile yazı arası boşluk */
+}
+
+.nav-links a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* HAMBURGER BUTONU (Normalde Gizli) */
+.hamburger-btn {
+    display: none; /* Masaüstünde görünmesin */
+    background: none;
+    border: none;
+    color: #e94560;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+@media (max-width: 768px) {
+    
+    /* Hamburgeri Göster */
+    .hamburger-btn {
+        display: block;
+    }
+
+    /* --- İŞTE SİHİRLİ KISIM BURASI --- */
+    .nav-links {
+        /* Başlangıçta Yükseklik 0, Taşanı Gizle */
+        max-height: 0;
+        overflow: hidden;
+        
+        /* Animasyonun Geçiş Efekti (Yumuşak Kayma) */
+        transition: max-height 0.4s ease-in-out;
+        
+        /* Diğer Ayarlar */
+        width: 100%;
+        flex-direction: column; /* Alt alta diz */
+        margin-top: 15px;
+        background-color: #161625;
+        border-radius: 8px;
+        padding: 0; /* Kapalıyken padding olmasın */
+        border: none; /* Kapalıyken kenarlık olmasın */
+    }
+
+    /* JavaScript ile 'active' sınıfı eklenince AÇILSIN */
+    .nav-links.active {
+        /* Yeterince büyük bir yükseklik ver (Menünün sığacağı kadar) */
+        max-height: 500px; 
+        
+        /* Açılınca padding ve kenarlık ekle */
+        padding: 10px;
+        border: 1px solid #333;
+    }
+
+    /* Linkleri Ortala ve Aralarına Çizgi At */
+    .nav-links a {
+        justify-content: center;
+        padding: 15px;
+        border-bottom: 1px solid #252540;
+    }
+    .nav-links a:last-child {
+        border-bottom: none;
+    }
+}
+/* --- KULLANICI ADI (BUTON GÖRÜNÜMÜNÜ İPTAL ETTİK) --- */
+.dropbtn {
+    background-color: transparent; /* Arka plan ŞEFFAF */
+    border: none;                  /* Çerçeve YOK */
+    color: #fff;                   /* Yazı rengi BEYAZ */
+    padding: 10px;                 /* Biraz boşluk bırakalım rahat tıklansın */
+    font-size: 1rem;
+    font-weight: bold;             /* Yazı kalın olsun */
+    cursor: pointer;
+    display: flex;
+    align-items: center;           /* İkon ve yazıyı hizala */
+    gap: 8px;                      /* İkon ile isim arasını aç */
+    transition: color 0.3s;        /* Renk değişimi yumuşak olsun */
+}
+
+/* Üzerine gelince Rengi Değişsin (Hover Efekti) */
+.dropbtn:hover {
+    color: #e94560; /* Senin tema kırmızın */
+}
+
+/* --- AÇILAN KUTU (DROPDOWN CONTENT) --- */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #1a1a2e;     /* Menü arka planı koyu lacivert */
+    min-width: 150px;              /* Genişlik */
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5); /* Gölge atalım havada dursun */
+    z-index: 999;
+    border: 1px solid #333;        /* İnce bir kenarlık */
+    border-radius: 8px;            /* Köşeleri yuvarla */
+    margin-top: 10px;              /* İsimden biraz aşağıda açılsın */
+    overflow: hidden;
+}
+
+/* Açılan menüdeki linkler */
+.dropdown-content a {
+    color: #ccc !important;        /* Link rengi gri */
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+/* Menüdeki linke gelince */
+.dropdown-content a:hover {
+    background-color: #252540;     /* Arka plan hafif aydınlansın */
+    color: #e94560 !important;     /* Yazı kırmızı olsun */
+}
+
+/* JavaScript ile 'show' sınıfı eklenince görünür olacak */
+.dropdown-content.show {
+    display: block;
+    animation: fadeIn 0.3s;
+}
+
+/* Ufak açılma animasyonu */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

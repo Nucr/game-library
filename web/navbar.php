@@ -1,29 +1,76 @@
 <?php
-if (!isset($seviye)) { $seviye = ""; }
-if (!isset($_SESSION['username'])) { $kullanici_adi = "Misafir"; } else { $kullanici_adi = $_SESSION['username']; }
+$current_path = $_SERVER['SCRIPT_NAME'];
+$in_web_folder = strpos($current_path, '/web/') !== false;
+
+if ($in_web_folder) {
+    $link_home = "../";       
+    $link_list = "oyunlar";   
+    $link_add  = "ekle";       
+    $link_logout = "cikis";   
+} else {
+    $link_home = "./";        
+    $link_list = "web/oyunlar";
+    $link_add  = "web/ekle";
+    $link_logout = "web/cikis";
+}
+
+if (!isset($my_username)) {
+    $my_username = isset($_SESSION['username']) ? $_SESSION['username'] : "Hesabım";
+}
 ?>
 
 <nav class="navbar">
-    <div class="nav-brand" style="color:#e94560; font-weight:bold; font-size:1.5rem;">
-        <i class="fas fa-gamepad"></i> GAME LIBRARY
-    </div>
-    
-    <div class="nav-links">
-        <a href="index.php">ÖZET</a>
-        <a href="oyunlar.php">OYUN LİSTESİ</a>
-        <a href="ekle.php">YENİ EKLE</a>
+    <div class="nav-brand">
+       <a href="<?php echo $link_home; ?>" class="nav-brand">
+        <i class="fas fa-gamepad" style="font-size: 1.5rem;"></i>
+        <span>OYUN ARŞİVİM</span>
+    </a>
         
-        <?php if($seviye == "admin"): ?>
-            <a href="admin.php" style="color:#f1c40f;">YÖNETİM</a>
-        <?php endif; ?>
     </div>
 
-    <div class="user-info">
-        <span style="color:#a0a0a0; margin-right:10px;">
-            <i class="fas fa-user"></i> <?php echo htmlspecialchars($kullanici_adi); ?>
-        </span>
-        <a href="cikis.php" class="btn-logout" style="background:#e94560; padding:5px 15px; border-radius:4px; text-decoration:none; color:white; font-size:0.9rem;">
-            ÇIKIŞ
-        </a>
+    <button class="hamburger-btn" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="<?php echo $link_home; ?>"><i class="fas fa-home"></i> Ana Sayfa</a>
+        <a href="<?php echo $link_list; ?>"><i class="fas fa-list"></i> Tüm Liste</a>
+        <a href="<?php echo $link_add; ?>"><i class="fas fa-plus-circle"></i> Oyun Ekle</a>
+
+        <div class="dropdown">
+            <button class="dropbtn" onclick="toggleUserMenu()">
+                <i class="fas fa-user"></i> <?php echo htmlspecialchars($my_username); ?> 
+                <i class="fas fa-caret-down"></i>
+            </button>
+            
+            <div class="dropdown-content" id="userDropdown">
+                <a href="<?php echo $link_logout; ?>" style="color:#e94560;">
+                    <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+                </a>
+            </div>
+        </div>
     </div>
 </nav>
+
+<script>
+    function toggleMenu() {
+        var menu = document.getElementById("navLinks");
+        menu.classList.toggle("active");
+    }
+
+    function toggleUserMenu() {
+        document.getElementById("userDropdown").classList.toggle("show");
+    }
+
+    window.onclick = function(event) {
+        if (!event.target.closest('.dropbtn')) {
+            var dropdowns = document.getElementsByClassName("dropdown-content");
+            for (var i = 0; i < dropdowns.length; i++) {
+                var openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                    openDropdown.classList.remove('show');
+                }
+            }
+        }
+    }
+</script>

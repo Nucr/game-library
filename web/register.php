@@ -82,7 +82,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             
             <div style="text-align:center; margin-top:20px; font-size:0.9rem; color:#ccc; border-top:1px solid #333; padding-top:15px;">
                 Zaten hesabın var mı? <br>
-                <a href="login.php" style="color:#e94560; text-decoration:none; font-weight:bold;">Giriş Yap</a>
+                <a href="web/login.php" style="color:#e94560; text-decoration:none; font-weight:bold;">Giriş Yap</a>
             </div>
         </div>
     </div>

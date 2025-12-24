@@ -2,7 +2,7 @@
 session_start();
 require '../conn/baglan.php';
 
-if (!isset($_SESSION['loggedin'])) { header("location: login.php"); exit; }
+if (!isset($_SESSION['loggedin'])) { header("location: web/login.php"); exit; }
 
 
 $my_id = isset($_SESSION['user_id']) ? $_SESSION['user_id'] : 0;
@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $stmt->bind_param("ississ", $my_id, $title, $genre, $score, $desc, $db_path);
 
         if ($stmt->execute()) { 
-            header("location: index.php"); 
+            header("location: /index.php"); 
             exit; 
         } else { 
             $msg = "Veritabanı hatası: " . $stmt->error; 
@@ -51,6 +51,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="../style/main.css">
     <link rel="stylesheet" href="../style/navbar.css">
     <link rel="stylesheet" href="../style/dashboard.css">
+     <style>
+    /* Form Yan Yana Dursun Ama Mobilde Alt Alta Geçsin */
+    .form-row-responsive {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    @media (max-width: 600px) {
+        .form-row-responsive {
+            flex-direction: column; /* Mobilde alt alta diz */
+        }
+        .col-score {
+            flex: auto !important; /* Genişlik sınırını kaldır */
+            width: 100%;
+        }
+    }
+         .form-responsive { display: flex; gap: 15px; margin-bottom: 15px; }
+    
+    @media (max-width: 600px) {
+        .form-responsive { flex-direction: column; } /* Mobilde alt alta diz */
+        .puan-kutusu { flex: auto !important; width: 100%; } /* Puan kutusunu genişlet */
+    }
+</style>
 </head>
 <body>
     <?php include 'navbar.php'; ?>
@@ -65,18 +89,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             
             <form method="post" enctype="multipart/form-data">
                 
-                <div class="form-row" style="display:flex; gap:15px; margin-bottom:15px;">
-                    <div class="col" style="flex:1;">
-                        <label style="color:#a0a0a0; display:block; margin-bottom:5px;">Oyun Adı</label>
-                        <input type="text" name="title" class="form-control" placeholder="Örn: God of War" required 
-                               style="width:100%; padding:10px; background:#0f0f1a; border:1px solid #333; color:white; border-radius:4px;">
-                    </div>
-                    <div class="col" style="flex: 0 0 150px;">
-                        <label style="color:#a0a0a0; display:block; margin-bottom:5px;">Puan (1-10)</label>
-                        <input type="number" name="score" min="1" max="10" class="form-control" value="8" required
-                               style="width:100%; padding:10px; background:#0f0f1a; border:1px solid #333; color:white; border-radius:4px;">
-                    </div>
-                </div>
+               <div class="form-responsive">
+    			<div class="col" style="flex:1;">
+       			 <label style="color:#a0a0a0; display:block; margin-bottom:5px;">Oyun Adı</label>
+        			<input type="text" name="title" class="form-control" placeholder="Örn: God of War" required style="width:100%; padding:10px; background:#0f0f1a; border:1px solid #333; color:white; border-radius:4px;">
+    			</div>
+    
+    			<div class="col puan-kutusu" style="flex: 0 0 150px;">
+        			<label style="color:#a0a0a0; display:block; margin-bottom:5px;">Puan (1-10)</label>
+        				<input type="number" name="score" min="1" max="10" class="form-control" value="8" required
+               style="width:100%; padding:10px; background:#0f0f1a; border:1px solid #333; color:white; border-radius:4px;">
+    			</div>
+				</div>
 
                 <div class="form-group" style="margin-bottom:15px;">
                     <label style="color:#a0a0a0; display:block; margin-bottom:5px;">Tür</label>

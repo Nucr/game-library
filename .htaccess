@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# 1. index.php yazısını URL'den sil (Ana sayfaya yönlendir)
+RewriteCond %{THE_REQUEST} /index\.php [NC]
+RewriteRule ^(.*)index\.php$ /$1 [L,R=301]
+
+# 2. Eğer klasör veya dosya değilse, sonuna .php ekleyerek çalıştır
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L]

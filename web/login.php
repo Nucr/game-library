@@ -26,12 +26,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['user_id'] = $row['id'];
             echo "<div style='background:green; color:white; padding:20px; text-align:center;'>
                     GİRİŞ BAŞARILI! YÖNLENDİRİLİYORSUNUZ... <br>
-                    (Otomatik gitmezse <a href='index.php' style='color:yellow'>Tıkla</a>)
+                    (Otomatik gitmezse <a href='/index.php' style='color:yellow'>Tıkla</a>)
                   </div>";
             
             echo "<script>
                     setTimeout(function(){
-                        window.location.href = 'index.php';
+                        window.location.href = '/index.php';
                     }, 1000);
                   </script>";
             exit;
