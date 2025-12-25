@@ -1,15 +1,16 @@
 <?php
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
-?>
 
-<?php
 session_start();
+// Ana dizinde olduğumuz için conn klasörüne direkt ulaşıyoruz
 require 'conn/baglan.php';
 
+// Giriş kontrolü (Dosya web klasöründe olduğu için web/login.php diyoruz)
 if (!isset($_SESSION['loggedin'])) { header("location: web/login.php"); exit; }
 $my_id = $_SESSION['user_id'];
 
+// Kullanıcı adını çek
 $stmt_user = $conn->prepare("SELECT username FROM users WHERE id = ?");
 $stmt_user->bind_param("i", $my_id);
 $stmt_user->execute();
@@ -17,6 +18,7 @@ $res_user = $stmt_user->get_result();
 $current_user = $res_user->fetch_assoc();
 $my_username = $current_user['username'];
 
+// İstatistikler
 $sql_count = "SELECT COUNT(*) as total FROM games WHERE user_id = $my_id";
 $res_count = $conn->query($sql_count);
 $total_games = $res_count->fetch_assoc()['total'];
@@ -26,6 +28,7 @@ $res_max = $conn->query($sql_max);
 $row_max = $res_max->fetch_assoc();
 $max_score = $row_max['max_score'] ? $row_max['max_score'] : 0;
 
+// Oyunları Listele (Son 10)
 $sql = "SELECT games.*, users.username 
         FROM games 
         JOIN users ON games.user_id = users.id 
@@ -57,6 +60,23 @@ $result = $conn->query($sql);
             align-items: center;
             gap: 5px;
             margin-left: 10px;
+        }
+        /* Link Efekti */
+        .game-link {
+            text-decoration: none;
+            color: white;
+            transition: color 0.3s ease;
+        }
+        .game-link:hover {
+            color: #e94560; /* Üzerine gelince pembe olsun */
+        }
+        /* Resim Linki */
+        .img-link img {
+            transition: transform 0.3s ease;
+        }
+        .img-link:hover img {
+            transform: scale(1.05); /* Resmin üzerine gelince hafif büyüsün */
+            cursor: pointer;
         }
     </style>
 </head>
@@ -93,6 +113,7 @@ $result = $conn->query($sql);
                         <th>Tür</th>
                         <th width="100" style="text-align:center;">Puan</th>
                         <th width="150" style="text-align:center;">Ekleyen</th>
+                        <th width="100" style="text-align:center;">İşlem</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -100,11 +121,15 @@ $result = $conn->query($sql);
                         <?php while($row = $result->fetch_assoc()): ?>
                         <tr>
                             <td>
-                                <img src="style/<?php echo htmlspecialchars($row['image_path']); ?>" class="table-img" onerror="this.src='https://via.placeholder.com/50x70?text=No+Img'">
+                                <a href="web/oyun_detay.php?id=<?php echo $row['id']; ?>" class="img-link">
+                                    <img src="web/uploads/<?php echo htmlspecialchars($row['image_path']); ?>" class="table-img" onerror="this.src='https://via.placeholder.com/50x70?text=No+Img'">
+                                </a>
                             </td>
                             
-                            <td style="color:white; font-weight:bold;">
-                                <?php echo htmlspecialchars($row['title']); ?>
+                            <td style="font-weight:bold;">
+                                <a href="web/oyun_detay.php?id=<?php echo $row['id']; ?>" class="game-link">
+                                    <?php echo htmlspecialchars($row['title']); ?>
+                                </a>
                             </td>
                             
                             <td>
@@ -124,10 +149,16 @@ $result = $conn->query($sql);
                                     <?php echo htmlspecialchars($row['username']); ?>
                                 </span>
                             </td>
+
+                            <td style="text-align:center;">
+                                <a href="web/oyun_detay.php?id=<?php echo $row['id']; ?>" style="color:#00adb5; text-decoration:none; font-size:0.9rem;">
+                                    <i class="fas fa-eye"></i> İncele
+                                </a>
+                            </td>
                         </tr>
                         <?php endwhile; ?>
                     <?php else: ?>
-                        <tr><td colspan="5" style="text-align:center; padding:20px;">Henüz kimse oyun eklememiş.</td></tr>
+                        <tr><td colspan="6" style="text-align:center; padding:20px;">Henüz kimse oyun eklememiş.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>

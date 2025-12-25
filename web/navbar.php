@@ -1,17 +1,34 @@
 <?php
 $current_path = $_SERVER['SCRIPT_NAME'];
 $in_web_folder = strpos($current_path, '/web/') !== false;
+$is_admin = false;
+
+if (isset($_SESSION['user_id'])) {
+    $uid = $_SESSION['user_id'];
+    // Database bağlantısı $conn navbar'dan önce çağrılmış olmalı
+    // Eğer hata verirse require '../conn/baglan.php'; ekle
+    $u_check = $conn->query("SELECT role FROM users WHERE id = $uid");
+    if($u_check && $u_check->fetch_assoc()['role'] == 'admin') {
+        $is_admin = true;
+    }
+}
 
 if ($in_web_folder) {
-    $link_home = "../";       
-    $link_list = "oyunlar";   
-    $link_add  = "ekle";       
-    $link_logout = "cikis";   
+    // web klasöründeysek 
+    $link_home = "../Proje/index.php";       
+    $link_list = "oyunlar.php";   
+    $link_add  = "ekle.php";       
+    $link_profile = "profil.php"; 
+    $link_logout = "cikis.php";  
+    $link_fav = "favoriler.php"; 
 } else {
-    $link_home = "./";        
-    $link_list = "web/oyunlar";
-    $link_add  = "web/ekle";
-    $link_logout = "web/cikis";
+    // Ana dizindeysek
+    $link_home = "index.php";        
+    $link_list = "web/oyunlar.php";
+    $link_add  = "web/ekle.php";
+    $link_profile = "web/profil.php";
+    $link_logout = "web/cikis.php";
+    $link_fav = "web/favoriler.php"; 
 }
 
 if (!isset($my_username)) {
@@ -25,7 +42,6 @@ if (!isset($my_username)) {
         <i class="fas fa-gamepad" style="font-size: 1.5rem;"></i>
         <span>OYUN ARŞİVİM</span>
     </a>
-        
     </div>
 
     <button class="hamburger-btn" onclick="toggleMenu()">
@@ -33,23 +49,42 @@ if (!isset($my_username)) {
     </button>
 
     <div class="nav-links" id="navLinks">
-        <a href="<?php echo $link_home; ?>"><i class="fas fa-home"></i> Ana Sayfa</a>
-        <a href="<?php echo $link_list; ?>"><i class="fas fa-list"></i> Tüm Liste</a>
-        <a href="<?php echo $link_add; ?>"><i class="fas fa-plus-circle"></i> Oyun Ekle</a>
+    <a href="<?php echo $link_home; ?>"><i class="fas fa-home"></i> Ana Sayfa</a>
+    <a href="<?php echo $link_list; ?>"><i class="fas fa-list"></i> Tüm Liste</a>
 
-        <div class="dropdown">
-            <button class="dropbtn" onclick="toggleUserMenu()">
-                <i class="fas fa-user"></i> <?php echo htmlspecialchars($my_username); ?> 
-                <i class="fas fa-caret-down"></i>
-            </button>
+    <?php if($is_admin): ?>
+        <a href="admin_panel.php" style="color: #e94560; font-weight: bold; border: 1px solid #e94560; border-radius: 5px; padding: 5px 10px;">
+            <i class="fas fa-crown"></i> YÖNETİM
+        </a>
+    <?php endif; ?>
+    <a href="<?php echo $link_add; ?>"><i class="fas fa-plus-circle"></i> Oyun Ekle</a>
+    <a href="<?php echo $link_fav; ?>"><i class="fas fa-heart"></i> Favorilerim</a>
+
+    <div class="dropdown">
+        <button class="dropbtn" onclick="toggleUserMenu()">
+            <i class="fas fa-user"></i> <?php echo htmlspecialchars($my_username); ?> 
+            <i class="fas fa-caret-down"></i>
+        </button>
+        
+        <div class="dropdown-content" id="userDropdown">
+            <a href="<?php echo $link_profile; ?>">
+                <i class="fas fa-user-circle"></i> Profilim
+            </a>
             
-            <div class="dropdown-content" id="userDropdown">
-                <a href="<?php echo $link_logout; ?>" style="color:#e94560;">
-                    <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+            <?php if($is_admin): ?>
+                <a href="admin_panel.php" style="color: #e94560;">
+                    <i class="fas fa-crown"></i> Admin Paneli
                 </a>
-            </div>
+            <?php endif; ?>
+
+            <div style="border-top: 1px solid #333; margin: 5px 0;"></div>
+            
+            <a href="<?php echo $link_logout; ?>" style="color:#e94560;">
+                <i class="fas fa-sign-out-alt"></i> Çıkış Yap
+            </a>
         </div>
     </div>
+</div>
 </nav>
 
 <script>
@@ -62,6 +97,7 @@ if (!isset($my_username)) {
         document.getElementById("userDropdown").classList.toggle("show");
     }
 
+    // Ekranda başka yere tıklayınca menüyü kapat
     window.onclick = function(event) {
         if (!event.target.closest('.dropbtn')) {
             var dropdowns = document.getElementsByClassName("dropdown-content");

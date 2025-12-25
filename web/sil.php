@@ -26,6 +26,6 @@ if (isset($_GET['id'])) {
     }
 }
 
-header("location:/index.php");
+header("location: ../Proje/index.php");
 exit;
 ?>

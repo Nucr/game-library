@@ -16,6 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt->bind_param("s", $user);
     $stmt->execute();
     $res = $stmt->get_result();
+    
 
     if ($res->num_rows === 1) {
         $row = $res->fetch_assoc();
@@ -24,6 +25,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION['loggedin'] = true;
             $_SESSION['username'] = $row['username'];
             $_SESSION['user_id'] = $row['id'];
+            $uid = $row['id'];
+            $conn->query("UPDATE users SET last_login = NOW() WHERE id = $uid");    
             echo "<div style='background:green; color:white; padding:20px; text-align:center;'>
                     GİRİŞ BAŞARILI! YÖNLENDİRİLİYORSUNUZ... <br>
                     (Otomatik gitmezse <a href='/index.php' style='color:yellow'>Tıkla</a>)
@@ -31,7 +34,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             
             echo "<script>
                     setTimeout(function(){
-                        window.location.href = '/index.php';
+                        window.location.href = '../Proje/index.php';
                     }, 1000);
                   </script>";
             exit;
